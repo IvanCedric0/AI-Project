@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letter Recognition</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 20px;
+            align-items: center;
+        }
+
+        h2 {
+            margin-bottom: 5px;
+        }
+
+        input[type="text"] {
+            font-size: 15px;
+            width: 50px;
+            text-align: center;
+        }
+
+        /* Make file input look like a button */
+        input[type="file"] {
+            font-size: 16px;
+            padding: 10px 15px;
+            cursor: pointer;
+            border: 1px solid black;
+            background-color: #f0f0f0;
+        }
+
+        canvas {
+            border: 2px solid black;
+            cursor: crosshair;
+            background-color: black; /* Black canvas background */
+        }
+
+        button {
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #result {
+            font-size: 24px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Write a letter</h2>
+    <input type="text" id="textInput" maxlength="1" placeholder="A-Z/a-z">
+
+    <h2>Draw a letter</h2>
+    <canvas id="canvas" width="300" height="300"></canvas>
+
+    <!-- Upload Image input styled like a button -->
+    <input type="file" id="uploadInput" accept="image/*">
+
+    <!-- Recognize button -->
+    <button id="recognizeBtn">Recognize Letter</button>
+
+    <h3>Prediction Result:</h3>
+    <p id="result"></p>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
